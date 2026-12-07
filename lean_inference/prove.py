@@ -83,7 +83,7 @@ def run(args):
     if args.premise:
         choices["reference"] = f"exact @{args.premise}"
     prompt = model_prompt(args.goal, args.hint, choices, args.premise)
-    header = "".join(f"import {module}\n" for module in ["Std", *args.modules])
+    header = "".join(f"import {module}\n" for module in args.modules)
     header += "set_option autoImplicit false\nset_option maxHeartbeats 300000\n"
     code, message = compile_lean(args, header + f"#check (show Prop from ({args.goal}))\n", initial=True)
     if code:

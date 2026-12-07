@@ -46,6 +46,15 @@ def arguments(goal, *, search=False, premise=None):
 
 @unittest.skipUnless(os.environ.get("LEAN_BIN"), "set LEAN_BIN to run the real compiler")
 class LeanTests(unittest.TestCase):
+    def test_arithmetic_strategies_in_initial_environment(self):
+        for tactic, goal in [("simp", "True"),
+                             ("omega", "∀ m n : Nat, m < n → m + 1 ≤ n"),
+                             ("decide", "(4 : Nat)^33 * 1431 < 5^33")]:
+            with self.subTest(tactic=tactic), patch.object(prove, "infer", new=AsyncMock(return_value=tactic)):
+                code, data = prove.run(arguments(goal))
+                self.assertEqual(code, 0, data)
+                self.assertEqual(data["attempts"][0]["origin"], "model")
+
     def test_checked_and_rejected(self):
         with patch.object(prove, "infer", new=AsyncMock(return_value="rfl")):
             code, data = prove.run(arguments("∀ n : Nat, n + 0 = n"))

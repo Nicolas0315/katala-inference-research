@@ -1,6 +1,6 @@
 # ローカル推論とLean 4による証明候補の検査
 
-既存の stdio MCP ツール `local_infer` に Lean の命題と自然言語のヒントを送り、モデルに証明の方針を選ばせる。CLI が固定したタクティクを使って定理を生成し、ローカルの Lean が型検査する。末尾で公理の一覧を調べ、標準の `propext`、`Classical.choice`、`Quot.sound` 以外に依存する候補は棄却する。利用できる方針は `rfl`（導入後の反射律）、`simp`、`omega`、`decide` および任意指定の既存定理の適用。モデルは番号か方針名を返す。自由記述の Lean コードを実行する機能はない。
+既存の stdio MCP ツール `local_infer` に Lean の命題と自然言語のヒントを送り、モデルに証明の方針を選ばせる。CLI が固定したタクティクを使って定理を生成し、ローカルの Lean が型検査する。基本の方針はLeanの初期環境で動作し、追加モジュールは `--import` で明示したときに読み込む。末尾で公理の一覧を調べ、標準の `propext`、`Classical.choice`、`Quot.sound` 以外に依存する候補は棄却する。利用できる方針は `rfl`（導入後の反射律）、`simp`、`omega`、`decide` および任意指定の既存定理の適用。モデルは番号か方針名を返す。自由記述の Lean コードを実行する機能はない。
 
 Python 3.11以上、uv、Lean 4、設定済みの [Candle 推論MCP](https://github.com/Nicolas0315/katala-tooling/pull/186) を使う。プロジェクトのルートから起動する。
 
