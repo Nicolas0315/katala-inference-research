@@ -1,0 +1,139 @@
+{
+  "Assurance-Compiler": {
+    "url": "https://github.com/ViszCham/Assurance-Compiler",
+    "commit": "f3464f7c62ddcca9172c40420f81b21caa8b8438",
+    "tree": "c425d00ac13ea66765465f57dcedab649c9b06ad",
+    "subdir": ".",
+    "smoke": [
+      "cargo",
+      "+stable",
+      "test",
+      "--locked",
+      "-j1",
+      "--lib",
+      "-p",
+      "assurance-codec"
+    ]
+  },
+  "Epistesys": {
+    "url": "https://github.com/ViszCham/Epistesys",
+    "commit": "49445ac2b74ac8a4d5af83bca2164aa121d69244",
+    "tree": "a6aae556f8b2ec1fbfb6ec6d7e6b3f13f07c5b6d",
+    "subdir": ".",
+    "smoke": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/lc631/workers",
+      "-p",
+      "test_*.py",
+      "-v"
+    ]
+  },
+  "Haluka-L-Bots": {
+    "url": "https://github.com/ViszCham/Haluka-L-Bots",
+    "commit": "a4e0d6aa5eb6f288f218a533fa5dc00451347545",
+    "tree": "e54e35bb830d2b450f4f7e4a196a1dae5a607204",
+    "subdir": ".",
+    "smoke": [
+      "node",
+      "--test",
+      "bots/viszbot/tests/discord-portable-tools.test.mjs"
+    ]
+  },
+  "Katala-Benchmark": {
+    "url": "https://github.com/ViszCham/Katala-Benchmark",
+    "commit": "82b0224188c0c22b156f33c420b9124b3b49ff0c",
+    "tree": "c8ecb528dbf82ece3ccdb5455c978c62bfe7e464",
+    "subdir": ".",
+    "smoke": [
+      "cargo",
+      "+stable",
+      "test",
+      "--locked",
+      "-j1",
+      "--lib",
+      "-p",
+      "katala_benchmark_stats"
+    ]
+  },
+  "Labyrinth-Codex": {
+    "url": "https://github.com/ViszCham/Labyrinth-Codex",
+    "commit": "38e8f7e940e70b69c93136d22703319cd530af8c",
+    "tree": "524d5d0d6904bf70f99546b290fef04975b93c2e",
+    "subdir": ".",
+    "smoke": [
+      "python3",
+      "-B",
+      "verification/eval/selfscore_corpus.py",
+      "self-check"
+    ]
+  },
+  "Locerion-1": {
+    "url": "https://github.com/ViszCham/Locerion-1",
+    "commit": "5e8287521843213f14b79f06eb3c12ec0f7109be",
+    "tree": "7435ec3dd2b8a448897d2766100279b3982de647",
+    "subdir": ".",
+    "smoke": [
+      "cargo",
+      "+stable",
+      "test",
+      "--locked",
+      "-j1",
+      "--lib",
+      "-p",
+      "locerion-openai-compat",
+      "--manifest-path",
+      "Locerion-Beta/Cargo.toml"
+    ]
+  },
+  "RepoSeiri": {
+    "url": "https://github.com/ViszCham/RepoSeiri",
+    "commit": "a8c1450c1771f94ec72d27e01523ff8acb686ede",
+    "tree": "08dcd3cd8506ec06dac8d8c876bc7ba37de09c0d",
+    "subdir": ".",
+    "smoke": [
+      "cargo",
+      "+stable",
+      "test",
+      "--locked",
+      "-j1",
+      "--lib",
+      "-p",
+      "seiri-digest"
+    ]
+  },
+  "Theorquen": {
+    "url": "https://github.com/katalalab/Theorquen",
+    "commit": "9ea74419c5d7cae6885fa618d66d49c0f2583eda",
+    "tree": "817fa3ad2c5aafb9fe2b539d60441cb342942334",
+    "subdir": ".",
+    "smoke": [
+      "cargo",
+      "+stable",
+      "test",
+      "--locked",
+      "-j1",
+      "--lib",
+      "-p",
+      "theorquen-core"
+    ]
+  },
+  "candle-inference": {
+    "url": "https://github.com/Nicolas0315/katala-tooling",
+    "commit": "b8c25a9ba4dc810566fc7f52fecba2e40d6b56c3",
+    "tree": "603d1e0017f470d74da9dbd0d1db3d072cb9f27d",
+    "subdir": "tools/candle-inference",
+    "smoke": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_backend"
+    ]
+  }
+}
