@@ -2,6 +2,7 @@ import os
 import subprocess
 import unittest
 from argparse import Namespace
+from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 import prove
@@ -69,6 +70,19 @@ class LeanTests(unittest.TestCase):
             code, data = prove.run(arguments("unknownProposition"))
             self.assertEqual((code, data["status"]), (2, "invalid_goal_or_environment"))
             model.assert_not_awaited()
+
+@unittest.skipUnless(os.environ.get("WATSON_PROJECT"), "set WATSON_PROJECT to a built Watson workspace")
+class WatsonTest(unittest.TestCase):
+    def test_reference(self):
+        goal = "WatsonBinaryRank.binRank (WatsonBinaryRank.kronPow WatsonBinaryRank.watsonM 33) < 5 ^ 33"
+        args = arguments(goal, premise="WatsonBinaryRank.watson_conjecture_fails")
+        args.project = Path(os.environ["WATSON_PROJECT"])
+        args.modules = ["WatsonBinaryRank.Main"]
+        with patch.object(prove, "infer", new=AsyncMock(return_value="reference")):
+            code, data = prove.run(args)
+        self.assertEqual(code, 0, data)
+        self.assertEqual(data["attempts"][0]["strategy"], "reference")
+        print(data["proof"], data["attempts"][0]["axioms"])
 
 
 if __name__ == "__main__":
