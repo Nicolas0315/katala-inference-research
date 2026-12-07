@@ -25,6 +25,6 @@ uv run --script lean_inference/prove.py --config /path/to/mcp.local.json \
   --hint 'Apply the supplied theorem with reference.' --search
 ```
 
-`reference` の成功は既存定理をこの命題へ適用できることを示す。このコマンドは入力論文の再発見やLakeプロジェクト全体の再ビルドを行わない。JSON に使用可能な定理、実際に採用した証明、検出した公理を記録する。Lean の起動パスは `--lean`、Lake の起動パスは `--lake` で指定できる。CI は固定のモデル応答と実際の Lean 4.34.1 で検証する。
+`reference` の成功は既存定理をこの命題へ適用できることを示す。このコマンドは入力論文の再発見やLakeプロジェクト全体の再ビルドを行わない。JSON に使用可能な定理、実際に採用した証明、検出した公理を記録する。Lean の起動パスは `--lean`、Lake の起動パスは `--lake` で指定できる。候補1件の時間上限は `--timeout` で変更できる（既定60秒）。初回の型検査には、低速ストレージからの読み込みを考慮して最低180秒を割り当てる。CI は固定のモデル応答と実際の Lean 4.34.1 で検証する。
 
 Watson のビルドを含む統合CIは、PRに `test-watson-lean` ラベルを付けたときだけ実行する。固定コミットの元プロジェクトをビルドし、固定のモデル応答 `reference` を使って実際の定理適用と公理の監査まで確認する。

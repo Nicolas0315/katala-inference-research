@@ -41,7 +41,7 @@ class ProtocolTests(unittest.TestCase):
 
 def arguments(goal, *, search=False, premise=None):
     return Namespace(goal=goal, config=None, server="test", modules=[], hint="", search=search,
-                     project=None, lean=os.environ.get("LEAN_BIN", "lean"), lake="lake", premise=premise)
+                     project=None, timeout=60, lean=os.environ.get("LEAN_BIN", "lean"), lake="lake", premise=premise)
 
 
 @unittest.skipUnless(os.environ.get("LEAN_BIN"), "set LEAN_BIN to run the real compiler")

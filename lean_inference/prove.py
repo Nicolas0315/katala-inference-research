@@ -57,12 +57,13 @@ def select_candidate(reply, choices):
     return None
 
 
-def compile_lean(args, source):
+def compile_lean(args, source, *, initial=False):
     command = [args.lean, "--stdin", "-DwarningAsError=true"]
     if args.project:
         command = [args.lake, "env", *command]
     result = subprocess.run(command, cwd=args.project, input=source, text=True,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                            timeout=max(180, args.timeout) if initial else args.timeout)
     return result.returncode, result.stdout
 
 
@@ -84,7 +85,7 @@ def run(args):
     prompt = model_prompt(args.goal, args.hint, choices, args.premise)
     header = "".join(f"import {module}\n" for module in ["Std", *args.modules])
     header += "set_option autoImplicit false\nset_option maxHeartbeats 300000\n"
-    code, message = compile_lean(args, header + f"#check (show Prop from ({args.goal}))\n")
+    code, message = compile_lean(args, header + f"#check (show Prop from ({args.goal}))\n", initial=True)
     if code:
         return 2, {"status": "invalid_goal_or_environment", "diagnostic": message[-2000:]}
     reply = asyncio.run(infer(args.config, args.server, prompt))
@@ -129,7 +130,10 @@ def main():
     parser.add_argument("--premise", type=qualified_name, help="enable exact application of this named theorem")
     parser.add_argument("--lean", default="lean")
     parser.add_argument("--lake", default="lake")
+    parser.add_argument("--timeout", type=int, default=60, help="Lean timeout per strategy in seconds")
     args = parser.parse_args()
+    if args.timeout < 1:
+        parser.error("--timeout must be positive")
     try:
         code, report = run(args)
     except (OSError, ValueError, KeyError, RuntimeError, TimeoutError, subprocess.TimeoutExpired,
