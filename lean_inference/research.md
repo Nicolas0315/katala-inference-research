@@ -1,0 +1,14 @@
+# 研究コーパスの固定版
+
+元リポで各コミットをチェックアウトし、Python 検証はルートで `python3 verify.py`、Lean は `lean/` で実行する。以下の6件すべてで元の Python 検証の終了コード0を実測した。上流の同一コミットの Lean CI の範囲をリンクした。
+
+| 固定した研究リポ | Lean | 上流のLean CIで検査するファイル | 主な対象・範囲 |
+|---|---|---|---|
+| [quadratic-mc-gap @ ec22ac16](https://github.com/ObuchiYuki/quadratic-mc-gap/tree/ec22ac162020a7700d32292a7115a87e0177fcd1) | v4.33.1 | [Axioms.lean](https://github.com/ObuchiYuki/quadratic-mc-gap/blob/ec22ac162020a7700d32292a7115a87e0177fcd1/lean/Axioms.lean) · [CI](https://github.com/ObuchiYuki/quadratic-mc-gap/actions/runs/45831156266) | 6個のANDで計算できる具体例と、二次回路では7個を要すること。有限検査のビルドを分割する。 |
+| [fourier-bounded-depth @ d84c4dd0](https://github.com/ObuchiYuki/fourier-bounded-depth/tree/d84c4dd0e1bd60fca9d82d6086114fb3905b4cb0) | v4.34.1 | [AxiomsCore.lean](https://github.com/ObuchiYuki/fourier-bounded-depth/blob/d84c4dd0e1bd60fca9d82d6086114fb3905b4cb0/lean/AxiomsCore.lean) · [CI](https://github.com/ObuchiYuki/fourier-bounded-depth/actions/runs/46240751210) | 既定のLakeターゲットはMathlibのみで成立する部分。スペクトル評価を含む完全版はOpenAIライブラリと専用のビルドスクリプトを使う。 |
+| [bilinear-mc-gap @ e0ae1a34](https://github.com/ObuchiYuki/bilinear-mc-gap/tree/e0ae1a34377191159352300e4eb3e7846427e036) | v4.33.1 | [Axioms.lean](https://github.com/ObuchiYuki/bilinear-mc-gap/blob/e0ae1a34377191159352300e4eb3e7846427e036/lean/Axioms.lean) · [CI](https://github.com/ObuchiYuki/bilinear-mc-gap/actions/runs/45821645779) | 二次回路と一般回路のサイズの差を示す計数に基づく非明示的結果。 |
+| [demorgan-probabilistic-degree @ a461720d](https://github.com/ObuchiYuki/demorgan-probabilistic-degree/tree/a461720da1c8ad415c49ec25ed9221accd56c3a1) | v4.34.1 | [DMF/Axioms.lean](https://github.com/ObuchiYuki/demorgan-probabilistic-degree/blob/a461720da1c8ad415c49ec25ed9221accd56c3a1/lean/DMF/Axioms.lean) · [CI](https://github.com/ObuchiYuki/demorgan-probabilistic-degree/actions/runs/46250819906) | De Morgan論理式向けの確率的次数の上界。誤差と式サイズを含む定理文を確認する。 |
+| [syntactic-parity-bp-lower-bounds @ 38410fa4](https://github.com/ObuchiYuki/syntactic-parity-bp-lower-bounds/tree/38410fa44ad57923195b82c3d05d3ef07fb2ce9d) | v4.34.1 | [BP/Axioms.lean](https://github.com/ObuchiYuki/syntactic-parity-bp-lower-bounds/blob/38410fa44ad57923195b82c3d05d3ef07fb2ce9d/lean/BP/Axioms.lean) · [CI](https://github.com/ObuchiYuki/syntactic-parity-bp-lower-bounds/actions/runs/46258157653) | Lean対象は代数的・組合せ的な補題。Hamiltonian-cycle論文に条件付けた下界の全体は対象外。 |
+| [watson-binary-rank @ 5d340e84](https://github.com/ObuchiYuki/watson-binary-rank/tree/5d340e84ce4b79fcd627d7a8c20f739b0e9ab493) | v4.33.1 | [Axioms.lean](https://github.com/ObuchiYuki/watson-binary-rank/blob/5d340e84ce4b79fcd627d7a8c20f739b0e9ab493/lean/Axioms.lean) · [CI](https://github.com/ObuchiYuki/watson-binary-rank/actions/runs/45991880225) | テンソル冪 k=33 の反例。漸近評価とこの有限反例を区別する。 |
+
+Python の有限例検査、Lean の定理の型検査、モデルが選んだタクティクの成功はそれぞれ別の検証である。公理への依存は、該当コミットの `#print axioms` の出力と定理の仮定を併せて読む。

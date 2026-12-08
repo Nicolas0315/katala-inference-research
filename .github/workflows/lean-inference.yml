@@ -1,0 +1,57 @@
+name: Lean inference
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths: ['lean_inference/**', '.github/workflows/lean-inference.yml']
+  push:
+    branches: [develop]
+    paths: ['lean_inference/**', '.github/workflows/lean-inference.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Lean
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain leanprover/lean4:v4.34.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify with Lean and a deterministic model fixture
+        working-directory: lean_inference
+        env:
+          LEAN_BIN: lean
+        run: python3 -B -m unittest -v
+
+  watson:
+    if: github.event.action == 'labeled' && github.event.label.name == 'test-watson-lean'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ObuchiYuki/watson-binary-rank
+          ref: 5d340e84ce4b79fcd627d7a8c20f739b0e9ab493
+          path: corpus/watson
+          persist-credentials: false
+      - name: Build the pinned Watson project
+        working-directory: corpus/watson/lean
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake exe cache get
+          lake build WatsonBinaryRank.Main
+      - name: Check the reference tactic on the Watson theorem
+        working-directory: lean_inference
+        env:
+          WATSON_PROJECT: ${{ github.workspace }}/corpus/watson/lean
+        run: python3 -B -m unittest -v test_prove.WatsonTest
